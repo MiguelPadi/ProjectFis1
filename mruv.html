@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MRUV - Simulador Educativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>MRUV — Movimiento Rectilíneo Uniformemente Variado</h2>
+
+<div style="display: flex; gap: 20px;">
+
+    <div class="inputs">
+        <label>V₀ (m/s):
+            <input type="text" id="v0" class="num">
+            <span id="chk_v0" class="check"></span>
+        </label><br>
+
+        <label>Vf (m/s):
+            <input type="text" id="vf" class="num">
+            <span id="chk_vf" class="check"></span>
+        </label><br>
+
+        <label>a (m/s²):
+            <input type="text" id="a" class="num">
+            <span id="chk_a" class="check"></span>
+        </label><br>
+
+        <label>x (m):
+            <input type="text" id="x" class="num">
+            <span id="chk_x" class="check"></span>
+        </label><br>
+
+        <label>t (s):
+            <input type="text" id="t" class="num">
+            <span id="chk_t" class="check"></span>
+        </label><br>
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+        <label><strong>Enunciado del problema:</strong></label>
+        <textarea id="ejercicioTXT_mruv" placeholder="Escribe aquí el ejercicio que vas a resolver..." 
+        style="width:300px; height:160px; font-size:14px; padding:8px;"></textarea>
+    </div>
+
+</div>
+
+
+<br>
+<label>¿Qué quieres calcular?</label><br>
+<select id="opcion" onchange="marcarCampos()">
+    <option value="t">Tiempo (t)</option>
+    <option value="vf">Velocidad final (Vf)</option>
+    <option value="v0">Velocidad inicial (V₀)</option>
+    <option value="x">Distancia (x)</option>
+    <option value="a">Aceleración (a)</option>
+</select>
+<br><br>
+<button onclick="calcular()"> Calcular</button>
+<button onclick="reiniciar()"> Reiniciar</button>
+<button onclick="limpiarHistorial()"> Borrar historial</button>
+
+<h3>Resultado:</h3>
+<div id="resultado"></div>
+
+<h3>Explicación paso a paso:</h3>
+<div id="explicacion"></div>
+
+<h3>Historial:</h3>
+<div id="historial"></div>
+
+<div class="variables-info">
+    <h3> Significado de las Variables</h3>
+    <table>
+        <tr><td><strong>V₀</strong></td><td>Velocidad inicial</td></tr>
+        <tr><td><strong>Vf</strong></td><td>Velocidad final</td></tr>
+        <tr><td><strong>a</strong></td><td>Aceleración</td></tr>
+        <tr><td><strong>x</strong></td><td>Distancia / desplazamiento</td></tr>
+        <tr><td><strong>t</strong></td><td>Tiempo</td></tr>
+    </table>
+</div>
+
+<script src="scrip.js"></script>
+</body>
+</html>

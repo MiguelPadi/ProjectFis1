@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MRU - Simulador Educativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>MRU — Movimiento Rectilíneo Uniforme</h2>
+
+<div style="display: flex; gap: 20px;">
+
+    
+    <div class="inputs">
+        <label>v (m/s):
+            <input type="text" id="v" class="num">
+            <span id="chk_v" class="check"></span>
+        </label><br>
+
+        <label>x (m):
+            <input type="text" id="x" class="num">
+            <span id="chk_x" class="check"></span>
+        </label><br>
+
+        <label>t (s):
+            <input type="text" id="t" class="num">
+            <span id="chk_t" class="check"></span>
+        </label><br>
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+        <label><strong>Enunciado del problema:</strong></label>
+        <textarea id="ejercicioTXT" placeholder="Escribe aquí el ejercicio que vas a resolver..." 
+        style="width:300px; height:120px; font-size:14px; padding:8px;"></textarea>
+    </div>
+
+</div>
+
+
+<br>
+<label>¿Qué quieres calcular?</label><br>
+<select id="opcion" onchange="marcarCampos()">
+    <option value="x">Distancia (x)</option>
+    <option value="v">Velocidad (v)</option>
+    <option value="t">Tiempo (t)</option>
+</select>
+<br><br>
+<button onclick="calcular()"> Calcular</button>
+<button onclick="reiniciar()"> Reiniciar</button>
+<button onclick="limpiarHistorial()"> Borrar historial</button>
+
+<h3>Resultado:</h3>
+<div id="resultado"></div>
+
+<h3>Explicación paso a paso:</h3>
+<div id="explicacion"></div>
+
+<h3>Historial:</h3>
+<div id="historial"></div>
+
+<div class="variables-info">
+    <h3> Significado de las Variables</h3>
+    <table>
+        <tr><td><strong>v</strong></td><td>Velocidad constante</td></tr>
+        <tr><td><strong>x</strong></td><td>Distancia recorrida</td></tr>
+        <tr><td><strong>t</strong></td><td>Tiempo transcurrido</td></tr>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
